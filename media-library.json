@@ -1,0 +1,402 @@
+{
+  "format": "ASU-Shared-Media",
+  "version": 1,
+  "front": [
+    {
+      "id": "clip-1795755810850-s2uj8ad4ckl",
+      "name": "instagram-post-ell0rimo-DfYdZwJS-2026-11-25.mp4",
+      "src": "media/vertical-001.mp4",
+      "start": 0,
+      "end": 11.862
+    },
+    {
+      "id": "clip-1795755883035-fls2wzb4ivn",
+      "name": "instagram-post-jamesology-DQE-19nj-2026-11-25.mp4",
+      "src": "media/vertical-002.mp4",
+      "start": 0,
+      "end": 16.74
+    },
+    {
+      "id": "clip-1795755884617-b0j01ubxbdf",
+      "name": "instagram-post-justrichnes-Da3fZ3sz-2026-11-25.mp4",
+      "src": "media/vertical-003.mp4",
+      "start": 0,
+      "end": 12.466
+    },
+    {
+      "id": "clip-1795755885770-lvlvslpro2",
+      "name": "instagram-post-lifeasbarker-DeF9QcWK-2026-11-25.mp4",
+      "src": "media/vertical-004.mp4",
+      "start": 0,
+      "end": 13.998
+    },
+    {
+      "id": "clip-1795755886886-lpc1w1jnuwr",
+      "name": "instagram-post-lifeasbarker-DVHgX5Oi-2026-11-25.mp4",
+      "src": "media/vertical-005.mp4",
+      "start": 0,
+      "end": 11.7
+    },
+    {
+      "id": "clip-1795755888769-m6rzmonmpz",
+      "name": "instagram-post-orrdmnn-DfLpJ7JB-2026-11-25.mp4",
+      "src": "media/vertical-006.mp4",
+      "start": 0,
+      "end": 14.463
+    },
+    {
+      "id": "clip-1795755889889-38bygl24nfg",
+      "name": "instagram-post-tylerweyman-Df_sq_oC-2026-11-25.mp4",
+      "src": "media/vertical-007.mp4",
+      "start": 0,
+      "end": 12.257
+    },
+    {
+      "id": "clip-1795755891108-23h4nst87hw",
+      "name": "tiktok_1795590395959_9733db94.mp4",
+      "src": "media/vertical-008.mp4",
+      "start": 0,
+      "end": 9.565
+    },
+    {
+      "id": "clip-1795755892021-0qk813wozk8",
+      "name": "tiktok_1795590499378_b0253367.mp4",
+      "src": "media/vertical-009.mp4",
+      "start": 0,
+      "end": 8.5
+    },
+    {
+      "id": "clip-1795755893136-cz82f6jz76b",
+      "name": "tiktok_1795590548851_0bd27ab5.mp4",
+      "src": "media/vertical-010.mp4",
+      "start": 0,
+      "end": 8.6
+    },
+    {
+      "id": "clip-1795755894219-cihpmhl3okl",
+      "name": "tiktok_1795590642073_c67f5575.mp4",
+      "src": "media/vertical-011.mp4",
+      "start": 0,
+      "end": 7.083
+    },
+    {
+      "id": "clip-1795755895185-a9d2et8ukft",
+      "name": "tiktok_1795590785937_99ef1d32.mp4",
+      "src": "media/vertical-012.mp4",
+      "start": 0,
+      "end": 9.262
+    },
+    {
+      "id": "clip-1795755896070-t1bhk165lzn",
+      "name": "tiktok_1795591108126_7d400998.mp4",
+      "src": "media/vertical-013.mp4",
+      "start": 0,
+      "end": 18.583
+    },
+    {
+      "id": "clip-1795755897019-1c9t4wkclfn",
+      "name": "tiktok_1795591734021_7bbceb96.mp4",
+      "src": "media/vertical-014.mp4",
+      "start": 0,
+      "end": 13.55
+    },
+    {
+      "id": "clip-1795755899768-dgcm8q1mk1i",
+      "name": "instagram-post-apjavi-DfnDA7pB-2026-11-25.mp4",
+      "src": "media/vertical-015.mp4",
+      "start": 0,
+      "end": 8.658
+    },
+    {
+      "id": "clip-1795755902302-pm1n3dbwwdd",
+      "name": "instagram-post-champ-De2Qhq3t-2026-11-25.mp4",
+      "src": "media/vertical-016.mp4",
+      "start": 0,
+      "end": 9.006
+    },
+    {
+      "id": "clip-1795755903835-cw8exnrziwv",
+      "name": "instagram-post-ell0rimo-Dfaa1NQP-2026-11-25.mp4",
+      "src": "media/vertical-017.mp4",
+      "start": 0,
+      "end": 11.282
+    },
+    {
+      "id": "clip-1795756059272-v2yc11l1yn",
+      "name": "instagram-post-wroxcs-Df8G3hjI-2026-11-27.mp4",
+      "src": "media/vertical-018.mp4",
+      "start": 0,
+      "end": 7.938
+    },
+    {
+      "id": "clip-1795756067191-8xtw2auorbb",
+      "name": "instagram-post-zrosc-DgFMOdMg-2026-11-27.mp4",
+      "src": "media/vertical-019.mp4",
+      "start": 0,
+      "end": 13.418
+    },
+    {
+      "id": "clip-1795756068589-s1m9qjis2ee",
+      "name": "instagram-post-zrosc-DgN2j7TA-2026-11-27.mp4",
+      "src": "media/vertical-020.mp4",
+      "start": 0,
+      "end": 8.1
+    },
+    {
+      "id": "clip-1795756069456-v5912n24ib",
+      "name": "instagram-post-adcollecting-DfxUdkdg-2026-11-27.mp4",
+      "src": "media/vertical-021.mp4",
+      "start": 0,
+      "end": 14.091
+    },
+    {
+      "id": "clip-1795756070623-telteu79spn",
+      "name": "instagram-post-apjavi-DfcEbvph-2026-11-27.mp4",
+      "src": "media/vertical-022.mp4",
+      "start": 0,
+      "end": 11.839
+    },
+    {
+      "id": "clip-1795756071490-j17wgo0de4",
+      "name": "instagram-post-apjavi-DfjMmdfx-2026-11-27.mp4",
+      "src": "media/vertical-023.mp4",
+      "start": 0,
+      "end": 7.59
+    },
+    {
+      "id": "clip-1795756072355-t5yc5rjvyh",
+      "name": "instagram-post-apjavi-DgC1YYzx-2026-11-27.mp4",
+      "src": "media/vertical-024.mp4",
+      "start": 0,
+      "end": 11.444
+    },
+    {
+      "id": "clip-1795756073240-hhprswu5ig",
+      "name": "instagram-post-ell0rimo-Dfs4F_pS-2026-11-27.mp4",
+      "src": "media/vertical-025.mp4",
+      "start": 0,
+      "end": 9.726
+    },
+    {
+      "id": "clip-1795756074123-mp1ez9l93cs",
+      "name": "instagram-post-ell0rimo-Dfv6Fdxu-2026-11-27.mp4",
+      "src": "media/vertical-026.mp4",
+      "start": 0,
+      "end": 7.799
+    },
+    {
+      "id": "clip-1795756074989-zc0sffr3vld",
+      "name": "instagram-post-jwna-DgN3KojM-2026-11-27.mp4",
+      "src": "media/vertical-027.mp4",
+      "start": 0,
+      "end": 8.356
+    },
+    {
+      "id": "clip-1795756075872-t9j3xh1g3s",
+      "name": "instagram-post-lifeasbarker-DeEZ5Yjq-2026-11-27.mp4",
+      "src": "media/vertical-028.mp4",
+      "start": 0,
+      "end": 9.238
+    },
+    {
+      "id": "clip-1795756076658-2cfrfugh4y9",
+      "name": "instagram-post-mateosriva-Df65DC-R-2026-11-27.mp4",
+      "src": "media/vertical-029.mp4",
+      "start": 0,
+      "end": 16.39
+    },
+    {
+      "id": "clip-1795756078023-llemwxh0oj",
+      "name": "instagram-post-moranofilippo-DgKthH8g-2026-11-27.mp4",
+      "src": "media/vertical-030.mp4",
+      "start": 0,
+      "end": 8.867
+    },
+    {
+      "id": "clip-1795756079090-d6dzbqfue5e",
+      "name": "instagram-post-phantomclassy-Df_5WhQt-2026-11-27.mp4",
+      "src": "media/vertical-031.mp4",
+      "start": 0,
+      "end": 11.932
+    },
+    {
+      "id": "clip-1795756080106-povdc413kb",
+      "name": "instagram-post-phantomclassy-DgCsJXfN-2026-11-27.mp4",
+      "src": "media/vertical-032.mp4",
+      "start": 0,
+      "end": 7.659
+    },
+    {
+      "id": "clip-1795756081206-u5apm7d2mrq",
+      "name": "instagram-post-phantomclassy-DgMhEMMt-2026-11-27.mp4",
+      "src": "media/vertical-033.mp4",
+      "start": 0,
+      "end": 8.518
+    },
+    {
+      "id": "clip-1795756082107-8z69zrfwdri",
+      "name": "instagram-post-shak7n-DgNezHZz-2026-11-27.mp4",
+      "src": "media/vertical-034.mp4",
+      "start": 0,
+      "end": 7.45
+    },
+    {
+      "id": "clip-1795756082956-dmfzyrk9vc",
+      "name": "instagram-post-skannette-DfxCaaqu-2026-11-27.mp4",
+      "src": "media/vertical-035.mp4",
+      "start": 0,
+      "end": 7.6
+    },
+    {
+      "id": "clip-1795756121607-4kcdjof0igh",
+      "name": "instagram-post-slambo-DgNSF3XR-2026-11-27.mp4",
+      "src": "media/vertical-036.mp4",
+      "start": 3.77,
+      "end": 19.501
+    },
+    {
+      "id": "clip-1795756135624-nkrq1g1gf59",
+      "name": "instagram-post-thxows-DfCkwZos-2026-11-27.mp4",
+      "src": "media/vertical-037.mp4",
+      "start": 0,
+      "end": 9.888
+    }
+  ],
+  "background": {
+    "clips": [
+      {
+        "id": "bg-1795731600531-0-ugvphl22vug",
+        "name": "instagram-post-indian0ch-DdzK859t-2026-11-25.mp4",
+        "src": "media/horizontal-038.mp4",
+        "start": 0,
+        "end": null
+      },
+      {
+        "id": "bg-1795731600531-1-hipsyfhnrl9",
+        "name": "instagram-post-jamesology-DgKeXlaI-2026-11-25.mp4",
+        "src": "media/horizontal-039.mp4",
+        "start": 0,
+        "end": null
+      },
+      {
+        "id": "bg-1795731600531-2-wktwjqjnrfl",
+        "name": "instagram-post-killawp-Da1hx_3o-2026-11-25.mp4",
+        "src": "media/horizontal-040.mp4",
+        "start": 0,
+        "end": null
+      },
+      {
+        "id": "bg-1795731600531-3-ibx6kunfa2e",
+        "name": "instagram-post-killawp-Da-Dz_kj-2026-11-25.mp4",
+        "src": "media/horizontal-041.mp4",
+        "start": 0,
+        "end": null
+      },
+      {
+        "id": "bg-1795731600531-4-nubquyor2b",
+        "name": "instagram-post-killawp-DaJ0BupI-2026-11-25.mp4",
+        "src": "media/horizontal-042.mp4",
+        "start": 0,
+        "end": null
+      },
+      {
+        "id": "bg-1795731600531-5-2m5bbvryrbg",
+        "name": "instagram-post-killawp-DatqqwkI-2026-11-25.mp4",
+        "src": "media/horizontal-043.mp4",
+        "start": 0,
+        "end": null
+      },
+      {
+        "id": "bg-1795731600531-6-a472x5rcxao",
+        "name": "instagram-post-killawp-Dd901rZA-2026-11-25.mp4",
+        "src": "media/horizontal-044.mp4",
+        "start": 0,
+        "end": null
+      },
+      {
+        "id": "bg-1795731600531-7-rvih38d2c2",
+        "name": "instagram-post-killawp-DfAqqh_g-2026-11-25.mp4",
+        "src": "media/horizontal-045.mp4",
+        "start": 0,
+        "end": null
+      },
+      {
+        "id": "bg-1795731600531-8-b7tc2q26h0r",
+        "name": "instagram-post-sexinporsche-DSFQWY0j-2026-11-25.mp4",
+        "src": "media/horizontal-046.mp4",
+        "start": 0,
+        "end": null
+      },
+      {
+        "id": "bg-1795731600531-9-wsg3f2xne39",
+        "name": "instagram-post-sexinporsche-DUBN18PD-2026-11-25.mp4",
+        "src": "media/horizontal-047.mp4",
+        "start": 0,
+        "end": null
+      },
+      {
+        "id": "bg-1795731600531-10-qvnpc850n9",
+        "name": "instagram-post-sexinporsche-DUlr-6kj-2026-11-25.mp4",
+        "src": "media/horizontal-048.mp4",
+        "start": 0,
+        "end": null
+      },
+      {
+        "id": "bg-1795731600532-11-pp4q94yv26j",
+        "name": "tiktok_1795591018541_0fbb4d45.mp4",
+        "src": "media/horizontal-049.mp4",
+        "start": 0,
+        "end": null
+      },
+      {
+        "id": "bg-1795731600532-12-ita5rfuq23n",
+        "name": "tiktok_1795591239271_6dd9cf28.mp4",
+        "src": "media/horizontal-050.mp4",
+        "start": 0,
+        "end": null
+      },
+      {
+        "id": "bg-1795755659493-1-fhae1n9u6kc",
+        "name": "instagram-post-maksymiliankaczorovski-DgN0oSjo-2026-11-27.mp4",
+        "src": "media/horizontal-051.mp4",
+        "start": 0,
+        "end": null
+      },
+      {
+        "id": "bg-1795755659493-2-xwciewd843f",
+        "name": "instagram-post-rvnxii-DcMGYHJt-2026-11-27.mp4",
+        "src": "media/horizontal-052.mp4",
+        "start": 0,
+        "end": null
+      },
+      {
+        "id": "bg-1795755659493-3-nncgqoh8ot",
+        "name": "instagram-post-rvnxii-DffPN2vN-2026-11-27.mp4",
+        "src": "media/horizontal-053.mp4",
+        "start": 0,
+        "end": null
+      },
+      {
+        "id": "bg-1795755659493-4-q8zs8jboap",
+        "name": "instagram-post-shak7n-Dc3y38-T-2026-11-27.mp4",
+        "src": "media/horizontal-054.mp4",
+        "start": 0,
+        "end": null
+      },
+      {
+        "id": "bg-1795755659493-5-zoqclq3an2",
+        "name": "instagram-post-shak7n-DewsfE2z-2026-11-27.mp4",
+        "src": "media/horizontal-055.mp4",
+        "start": 0,
+        "end": null
+      },
+      {
+        "id": "bg-1795755659493-6-p6m47bjppce",
+        "name": "instagram-post-stevenishh-DgLauFDO-2026-11-27.mp4",
+        "src": "media/horizontal-056.mp4",
+        "start": 0,
+        "end": 10
+      }
+    ]
+  }
+}
