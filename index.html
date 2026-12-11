@@ -851,6 +851,7 @@ register:(u,data)=>rpc('sync_register',{p_username:u,p_data:data||{}}),
 login:(u,c)=>rpc('sync_login',{p_username:u,p_code:c}),
 pull:(u,c,since)=>rpc('sync_pull',{p_username:u,p_code:c,p_since:since||0}),
 push:(u,c,patch,keepalive)=>rpc('sync_push',{p_username:u,p_code:c,p_patch:patch},keepalive),
+pushChecked:(u,c,patch,base,keepalive)=>rpc('sync_push_checked',{p_username:u,p_code:c,p_patch:patch,p_base_rev:base},keepalive),
 rename:(u,c,n)=>rpc('sync_rename',{p_username:u,p_code:c,p_new:n})};
 })();
 window.reworkProfileReady=(async()=>{
@@ -974,25 +975,51 @@ function registry(){try{return JSON.parse(C.nGet.call(localStorage,'asu_profiles
 function profileValue(){const p=registry().find(x=>x.id===PID)||profile,o={};for(const f of FIELDS)if(p[f]!==undefined)o[f]=p[f];return o}
 async function read(k){if(k==='profile')return profileValue();if(k.startsWith('ls:'))return localStorage.getItem(k.slice(3));if(k.startsWith('idb:'))return idbGet(k.slice(4))}
 async function snapshot(){const out={profile:profileValue()},all=await idbAll();for(const[k,v]of Object.entries(all))out['idb:'+k]=v;for(const k of prefKeys){const v=localStorage.getItem(k);if(v!==null)out['ls:'+k]=v}if(needFull)for(const k of Object.keys(known))if(!(k in out))out[k]=null;return out}
-async function pushNow(){const s=S();if(!s)return;if(!navigator.onLine){state='offline';render();return}
-const full=!s.rev||needFull,keys=full?[...dirty]:[...dirty];dirty.clear();keys.forEach(k=>inflight.add(k));
+
+// Three-way merge: each device remembers the last value it agreed with the server (the base) for each journal key,
+// so a change from another device is combined item by item (accounts, challenges, trades by id) instead of replaced.
+let baseDb=null;const base=new Map();
+function bdb(){if(!baseDb)baseDb=new Promise((res,rej)=>{const q=indexedDB.open('ASU-Sync-Base-'+PID,1);q.onupgradeneeded=()=>q.result.createObjectStore('b');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});return baseDb}
+const baseReady=(async()=>{try{const d=await bdb();await new Promise(res=>{const q=d.transaction('b').objectStore('b').openCursor();q.onsuccess=()=>{const c=q.result;if(c){base.set(c.key,c.value);c.continue()}else res()};q.onerror=()=>res()})}catch{}})();
+function setBase(k,v){if(v===undefined||v===null)base.delete(k);else base.set(k,v);bdb().then(d=>{const s=d.transaction('b','readwrite').objectStore('b');v===undefined||v===null?s.delete(k):s.put(v,k)}).catch(()=>{})}
+const isObj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v),idArr=v=>Array.isArray(v)&&v.every(x=>isObj(x)&&x.id!=null),primArr=v=>Array.isArray(v)&&v.every(x=>x===null||typeof x!=='object');
+function same(a,b){if(a===b)return true;if(a==null||b==null)return a==null&&b==null;if(typeof a!=='object'||typeof b!=='object')return false;if(Array.isArray(a)!==Array.isArray(b))return false;if(Array.isArray(a)){if(a.length!==b.length)return false;for(let i=0;i<a.length;i++)if(!same(a[i],b[i]))return false;return true}const ka=Object.keys(a).filter(k=>a[k]!==undefined),kb=Object.keys(b).filter(k=>b[k]!==undefined);if(ka.length!==kb.length)return false;for(const k of ka)if(!same(a[k],b[k]))return false;return true}
+const DROP={};
+function pick(b,l,r,inL,inR,inB){if(inL&&inR)return merge(b,l,r);if(inR)return inB&&same(r,b)?DROP:r;return inB&&same(l,b)?DROP:l}
+function merge(b,l,r){if(same(l,r)||same(l,b))return r;if(same(r,b))return l;
+if(isObj(l)&&isObj(r)){const bb=isObj(b)?b:{},out={};for(const k of new Set([...Object.keys(r),...Object.keys(l)])){const v=pick(bb[k],l[k],r[k],l[k]!==undefined,r[k]!==undefined,bb[k]!==undefined);if(v!==DROP&&v!==undefined)out[k]=v}return out}
+if(idArr(l)&&idArr(r)){const bm=new Map((idArr(b)?b:[]).map(x=>[String(x.id),x])),lm=new Map(l.map(x=>[String(x.id),x])),rm=new Map(r.map(x=>[String(x.id),x])),out=[];
+for(const x of r){const id=String(x.id),v=pick(bm.get(id),lm.get(id),x,lm.has(id),true,bm.has(id));if(v!==DROP)out.push(v)}
+l.forEach((x,i)=>{const id=String(x.id);if(rm.has(id))return;const v=pick(bm.get(id),x,undefined,true,false,bm.has(id));if(v!==DROP)out.splice(Math.min(i,out.length),0,v)});return out}
+if(primArr(l)&&primArr(r)){const bs=new Set(primArr(b)?b:[]),ls=new Set(l),rs=new Set(r);return[...r.filter(x=>!(bs.has(x)&&!ls.has(x))),...l.filter(x=>!rs.has(x)&&!bs.has(x))]}
+return r}
+async function pushNow(){let s=S();if(!s)return;if(!navigator.onLine){state='offline';render();return}
+await baseReady;const full=!s.rev||needFull;
+for(let attempt=0;;attempt++){
+if(!full&&dirty.size){const p=await C.pull(s.username,s.code,S().rev||0);lastPull=Date.now();if(p?.data)await apply(p.data);const cur=S();C.set(PID,{...cur,rev:Math.max(p?.rev||0,cur.rev||0)})}
+s=S();const keys=[...dirty];dirty.clear();keys.forEach(k=>inflight.add(k));
 try{let patch={};if(full)patch=await snapshot();else for(const k of keys){const v=await read(k),n=v===undefined?null:v;if(j(n)!==known[k])patch[k]=n}
 if(!Object.keys(patch).length){inflight.clear();saveDirty();return}
 state='syncing';render();
 if(patch.profile?.name&&patch.profile.name!==s.username){try{await C.rename(s.username,s.code,patch.profile.name);s.username=patch.profile.name;C.set(PID,{...S(),username:s.username})}catch{}}
-const r=await C.push(s.username,s.code,patch);needFull=false;for(const[k,v]of Object.entries(patch))known[k]=j(v);inflight.clear();saveDirty();
-const prev=s.rev||0;C.set(PID,{...S(),rev:r.rev});lastSync=Date.now();state='ok';broadcast(r.rev);
-if(prev&&r.rev>prev+1)await pullNow(prev);render()}
-catch(e){keys.forEach(k=>dirty.add(k));inflight.clear();saveDirty();throw e}}
+const prev=s.rev||0,r=full?await C.push(s.username,s.code,patch):await C.pushChecked(s.username,s.code,patch,prev);
+if(r?.conflict){keys.forEach(k=>dirty.add(k));inflight.clear();saveDirty();if(attempt<5)continue;throw Error('another device is saving, retrying')}
+needFull=false;for(const[k,v]of Object.entries(patch)){known[k]=j(v);if(k.startsWith('idb:'))setBase(k,v)}inflight.clear();saveDirty();
+C.set(PID,{...S(),rev:r.rev});lastSync=Date.now();state='ok';broadcast(r.rev);
+if(full&&prev&&r.rev>prev+1)await pullNow(prev);render();return}
+catch(e){keys.forEach(k=>dirty.add(k));inflight.clear();saveDirty();throw e}}}
 async function pullNow(since){const s=S();if(!s||!navigator.onLine)return;lastPull=Date.now();const r=await C.pull(s.username,s.code,since??s.rev);
-if(r.data)await apply(r.data);const cur=S();if(cur)C.set(PID,{...cur,rev:Math.max(r.rev,cur.rev||0),username:r.username||cur.username});lastSync=Date.now();state='ok';render()}
-async function apply(data){const puts=[];let ls=false,prof=false,changed=false;
-for(const[k,v]of Object.entries(data)){if(dirty.has(k)||inflight.has(k))continue;const jv=j(v);if(known[k]===jv)continue;known[k]=jv;
-if(k.startsWith('idb:')){const key=k.slice(4),cur=await idbGet(key);if(key==='activeAccountId'&&cur!=null)continue;if(j(cur)!==jv)puts.push([key,v])}
-else if(k.startsWith('ls:')){const key=k.slice(3);if(prefKeys.includes(key)&&localStorage.getItem(key)!==v){applying=true;try{v===null?localStorage.removeItem(key):localStorage.setItem(key,v)}finally{applying=false}ls=true}}
+if(r.data){await baseReady;await apply(r.data)}const cur=S();if(cur)C.set(PID,{...cur,rev:Math.max(r.rev,cur.rev||0),username:r.username||cur.username});lastSync=Date.now();state='ok';render()}
+async function apply(data){const puts=[],repush=new Set();let ls=false,prof=false,changed=false;
+for(const[k,v]of Object.entries(data)){if(inflight.has(k))continue;const jv=j(v);if(known[k]===jv)continue;
+if(k.startsWith('idb:')){known[k]=jv;const key=k.slice(4),cur=await idbGet(key);if(key==='activeAccountId'){if(cur==null)puts.push([key,v]);continue}
+const merged=cur===undefined?v:merge(base.get(k),cur,v);setBase(k,v);if(!same(merged,cur))puts.push([key,merged??null]);if(!same(merged,v))repush.add(k);continue}
+if(dirty.has(k))continue;known[k]=jv;
+if(k.startsWith('ls:')){const key=k.slice(3);if(prefKeys.includes(key)&&localStorage.getItem(key)!==v){applying=true;try{v===null?localStorage.removeItem(key):localStorage.setItem(key,v)}finally{applying=false}ls=true}}
 else if(k==='profile'&&v&&j(profileValue())!==jv){const reg=registry(),i=reg.findIndex(x=>x.id===PID);if(i>=0){reg[i]={...reg[i],...v};C.nSet.call(localStorage,'asu_profiles_v1',JSON.stringify(reg));lastProfile=j(profileValue());prof=true}}}
 if(puts.length){await idbWrite(puts);changed=true;try{await document.getElementById('journalFrame')?.contentWindow?.asuUndoRefresh?.()}catch{}}
-if(changed||prof)document.dispatchEvent(new Event('asu-undo-refresh'));if(ls)await window.reworkSettings?.flush?.()}
+if(changed||prof)document.dispatchEvent(new Event('asu-undo-refresh'));if(ls)await window.reworkSettings?.flush?.();
+if(repush.size){for(const k of repush)dirty.add(k);saveDirty();clearTimeout(timer);timer=setTimeout(()=>queue(pushNow),150)}}
 // Detect local changes: journal database writes (journal frame and undo history) and synced preferences.
 const hooked=new WeakSet();
 function hookWin(w){try{const P=w.IDBObjectStore.prototype;if(hooked.has(P))return;hooked.add(P);const put=P.put,del=P.delete,clr=P.clear,ours=s=>!applying&&s.name==='journalStore'&&s.transaction.db.name===DB;
@@ -1011,8 +1038,8 @@ function broadcast(rev){try{channel?.send({type:'broadcast',event:'rev',payload:
 setInterval(()=>{if(S()&&!document.hidden&&Date.now()-lastPull>(live?30000:5000))queue(()=>pullNow())},2500);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S())queue(async()=>{if(dirty.size)await pushNow();await pullNow()})});
 addEventListener('online',()=>{if(S())queue(async()=>{await pushNow();await pullNow()})});addEventListener('offline',()=>{state='offline';render()});
-addEventListener('pagehide',()=>{const s=S();if(!s||!dirty.size)return;Promise.all([...dirty].map(async k=>[k,await read(k)])).then(e=>C.push(s.username,s.code,Object.fromEntries(e.map(([k,v])=>[k,v===undefined?null:v])),true)).catch(()=>{})});
-async function start(){if(!S())return;connect();await queue(async()=>{if(!S().rev||dirty.size)await pushNow();await pullNow()})}
+addEventListener('pagehide',()=>{const s=S();if(!s||!dirty.size)return;Promise.all([...dirty].map(async k=>[k,await read(k)])).then(e=>C.pushChecked(s.username,s.code,Object.fromEntries(e.map(([k,v])=>[k,v===undefined?null:v])),s.rev||0,true)).catch(()=>{})});
+async function start(){if(!S())return;connect();await baseReady;await queue(async()=>{/* First run with merging: reconcile the whole journal once so data that drifted apart on two devices is combined. */if(S().rev&&!base.size)await pullNow(0);if(!S().rev||dirty.size)await pushNow();await pullNow()})}
 // Profile panel: show the sync code with a copy button, or offer to turn sync on / link an existing code.
 function statusText(){if(!S())return'';if(state==='offline'||!navigator.onLine)return'Offline · changes will sync when you reconnect';if(state==='error')return'Sync problem: '+errorText;if(state==='syncing')return'Syncing…';return(live?'Live':'Connected')+(lastSync?' · synced '+new Date(lastSync).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'}):' · connecting…')}
 function render(){const st=document.querySelector('.asu-sync-state');if(st)st.textContent=statusText()}
