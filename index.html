@@ -609,7 +609,9 @@ document.addEventListener('click',e=>{const link=e.target.closest?.('a[href="#jo
 function realign(){pending=0;if(selected==='journal'){window.asuCancelPageNavigation?.();scrollTo({top:target(),behavior:'instant'})}}
 function queue(){cancelAnimationFrame(pending);pending=requestAnimationFrame(realign)}
 window.addEventListener('resize',queue);document.addEventListener('fullscreenchange',queue);new ResizeObserver(queue).observe(overview);new ResizeObserver(queue).observe(bar);
-window.addEventListener('scroll',()=>{const y=scrollY,t=target();if(Math.abs(y-t)<2&&t>2){if(selected!=='journal')select('journal');document.documentElement.classList.add('asu-page-journal')}else if(selected==='journal'&&performance.now()-selectedAt<900)return;else if(y<2||y<t-140)select('overview')},{passive:true});
+window.addEventListener('scroll',()=>{const y=scrollY,t=target();if(Math.abs(y-t)<2&&t>2){if(selected!=='journal')select('journal');document.documentElement.classList.add('asu-page-journal')}else if(selected==='journal'&&performance.now()-selectedAt<900)return;else if(y<2||y<t-140)select('overview');clearTimeout(settle);settle=setTimeout(reconcile,180)},{passive:true});
+/* Safety net: once scrolling stops, the page shown must match the scroll position, so the overview is never left hidden. */
+let settle=0;function reconcile(){const y=scrollY,t=target();if(y<2||y<t-140){if(selected!=='overview')select('overview');document.documentElement.classList.remove('asu-page-journal');overview.inert=false}else if(Math.abs(y-t)<2&&t>2)select('journal')}window.addEventListener('scrollend',reconcile);document.addEventListener('visibilitychange',reconcile);
 window.addEventListener('hashchange',()=>{if(location.hash==='#journal'||location.hash==='#overview')window.asuGoPage(location.hash.slice(1))});
 })();
 </script><script type="application/x-rework-deferred">document.addEventListener('selectstart',e=>{if(document.documentElement.classList.contains('asu-page-journal')&&(e.target===document.body||e.target===document.documentElement||e.target===document.querySelector('main')||e.target.closest?.('.journal-section')))e.preventDefault()});</script><script type="application/x-rework-deferred">(()=>{
@@ -959,7 +961,7 @@ requestAnimationFrame(()=>document.documentElement.classList.remove('journal-boo
 </script><script>
 (async()=>{
 const profile=await window.reworkProfileReady,C=window.asuCloud;if(!profile||!C||window.asuAppearancePreview)return;
-window.ASU_VERSION='2026.12.11.4';
+window.ASU_VERSION='2026.12.25.1';
 const PID=profile.id,DB=C.dbName(PID),DIRTY='asu_sync_dirty_v1'+C.suffix(PID),RECON='asu_sync_full_v1'+C.suffix(PID),prefKeys=window.reworkSettings?.keys||[],FIELDS=['name','signals','fixed','tp','sl','theme','cursor','bg','dim','opacity','backgroundPrefs'],device=Math.random().toString(36).slice(2);
 const S=()=>C.get(PID),j=v=>JSON.stringify(v===undefined?null:v);
 let applying=false,db=null,client=null,channel=null,live=false,needFull=false,busy=Promise.resolve(),timer=0,state='idle',errorText='',lastSync=0,lastPull=0,known={},inflight=new Set(),dirty=new Set();
